@@ -1,0 +1,6 @@
+.env
+.env.local
+.env.enterprise
+data/credentials.json
+__pycache__/
+*.pyc
