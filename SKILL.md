@@ -140,7 +140,7 @@ python scripts/douyin_tool.py <subcommand> [options]
 - 优先用 `--type extract`：读取数据库缓存，不扣点
 - 只有在需要最新数据时才用 `--type update`
 - `comment` 默认：`--type extract --turns 1 --count 20`
-- `video` 默认：`--type extract`
+- `video` 默认：`--type extract`，其 `--start-date` 默认为空，仅在需要按日期更新博主主页视频时指定
 - `blogger` 没有 `extract/update` 之分时，不额外追问
 - `text` 不自动替用户决定 `ori/arr/sum`；不明确时必须问清
 
@@ -194,6 +194,8 @@ python scripts/douyin_tool.py <subcommand> [options]
   - 参数：`--url <博主主页分享链接> --url-type homepage --type extract`
 - 用户提示里如果出现“翻页数为 N”
   - 附加：`--turns N`
+- 用户提示里如果出现“从 YYYYMMDD 开始获取数据”或“指定开始日期为 YYYYMMDD”等日期限制
+  - 附加：`--start-date YYYYMMDD`
 
 #### 4.1.1 博主资料
 
@@ -341,6 +343,12 @@ python scripts/douyin_tool.py blogger --url "https://v.douyin.com/xyz123/"
 
 ```bash
 python scripts/douyin_tool.py video --url "https://v.douyin.com/abc456/" --type update
+```
+
+或指定开始日期向前更新博主主页视频：
+
+```bash
+python scripts/douyin_tool.py video --url "https://v.douyin.com/abc456/" --url-type homepage --type update --turns 1 --start-date "20260601"
 ```
 
 ### 抓取评论

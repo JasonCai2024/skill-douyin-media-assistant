@@ -51,9 +51,10 @@ Fetches individual video details using a share link.
   "username": "your_servicehub_username",
   "passtoken": "your_servicehub_passtoken",
   "raw_url_inputs": "https://v.douyin.com/abc456/",
-  "url_type": "videourl",
-  "url_process_type": "update",
-  "page_turns": 1
+  "url_type": "videourl", // or "homepage"
+  "url_process_type": "update", // or "extract"
+  "page_turns": 1,
+  "start_date": "20260601" // Optional. Date filter format YYYYMMDD, only valid for homepage and update mode.
 }
 ```
 * **Response Payload (VideoResponse)**:

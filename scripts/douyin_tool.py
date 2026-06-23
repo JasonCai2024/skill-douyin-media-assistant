@@ -140,6 +140,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_video.add_argument("--type", choices=["extract", "update"], default="update", help="extract 读缓存，update 强制更新")
     p_video.add_argument("--url-type", choices=["homepage", "videourl"], default="videourl", help="URL 类型")
     p_video.add_argument("--turns", type=int, default=1, help="翻页次数")
+    p_video.add_argument("--start-date", default="", help="开始日期，格式 YYYYMMDD（例如 20260601），仅在 update 模式且 url-type 为 homepage 时有效")
 
     p_comment = subparsers.add_parser("comment", help="抓取视频评论")
     p_comment.add_argument("--url", help="视频分享链接")
@@ -207,6 +208,8 @@ def main() -> int:
             "url_process_type": args.type,
             "page_turns": args.turns,
         }
+        if args.start_date and args.type == "update" and args.url_type == "homepage":
+            payload["start_date"] = args.start_date
         res = make_post_request(url, payload)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
